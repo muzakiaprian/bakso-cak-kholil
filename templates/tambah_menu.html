@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Tambah Menu - Bakso Cak Kholil{% endblock %}
+
+{% block content %}
+
+<div class="page-header mb-4">
+    <div>
+        <h2 class="page-title">Tambah Menu</h2>
+        <div class="text-secondary">
+            Tambahkan menu makanan atau minuman baru
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Form Menu Baru</h3>
+    </div>
+
+    <div class="card-body">
+        <form>
+
+            <div class="mb-3">
+                <label class="form-label">Nama Menu</label>
+                <input type="text" class="form-control"
+                       placeholder="Masukkan nama menu">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Kategori</label>
+                <select class="form-select">
+                    <option value="">Pilih kategori</option>
+                    <option>Makanan</option>
+                    <option>Minuman</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Harga</label>
+                <input type="number" class="form-control"
+                       placeholder="Masukkan harga">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select class="form-select">
+                    <option>Tersedia</option>
+                    <option>Tidak Tersedia</option>
+                </select>
+            </div>
+
+            <div>
+                <button type="submit" class="btn btn-primary">
+                    Simpan Menu
+                </button>
+
+                <a href="/menu" class="btn btn-outline-secondary">
+                    Kembali
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

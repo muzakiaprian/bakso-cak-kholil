@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Bakso Cak Kholil{% endblock %}
+
+{% block content %}
+
+<div class="page-header mb-4">
+    <div>
+        <h2 class="page-title">Dashboard</h2>
+        <div class="text-secondary">
+            Sistem Informasi Penjualan Bakso Cak Kholil
+        </div>
+    </div>
+</div>
+
+<div class="row row-deck row-cards">
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-secondary">Total Menu</div>
+                <h2 class="mb-0">13</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-secondary">Transaksi Hari Ini</div>
+                <h2 class="mb-0">12</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-secondary">Pendapatan Hari Ini</div>
+                <h2 class="mb-0">Rp420.000</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-secondary">Pesanan Selesai</div>
+                <h2 class="mb-0">10</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h3 class="card-title">Selamat Datang</h3>
+    </div>
+
+    <div class="card-body">
+        <p>
+            Selamat datang di Sistem Informasi Penjualan Bakso Cak Kholil.
+            Gunakan menu di atas untuk mengelola data menu, transaksi,
+            laporan, dan informasi profil.
+        </p>
+    </div>
+</div>
+<div class="card mt-4">
+    <div class="card-header">
+        <h3 class="card-title">Komponen Interaktif</h3>
+    </div>
+
+    <div class="card-body">
+        <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle"
+                    data-bs-toggle="dropdown">
+                Pilih Menu
+            </button>
+
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="/menu">Lihat Menu Bakso</a>
+                <a class="dropdown-item" href="/transaksi">Lihat Transaksi</a>
+                <a class="dropdown-item" href="/laporan">Lihat Laporan</a>
+            </div>
+        </div>
+
+        <button class="btn btn-outline-primary mt-3"
+                data-bs-toggle="modal"
+                data-bs-target="#modalInformasi">
+            Buka Informasi
+        </button>
+    </div>
+</div>
+
+<div class="modal modal-blur fade" id="modalInformasi" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Informasi Sistem</h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                Sistem Informasi Penjualan Bakso Cak Kholil
+                digunakan untuk mengelola menu, transaksi,
+                dan laporan penjualan.
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+                    Tutup
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

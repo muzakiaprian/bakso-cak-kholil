@@ -1,0 +1,6 @@
+@"
+venv/
+__pycache__/
+*.pyc
+tabler--tabler-core-1.7.1/
+"@ | Set-Content .gitignore

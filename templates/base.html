@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bakso Cak Kholil{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tabler.min.css') }}">
+</head>
+
+<body>
+    <div class="page">
+        <header class="navbar navbar-expand-md d-print-none">
+            <div class="container-xl">
+                <h1 class="navbar-brand">
+                    Bakso Cak Kholil
+                </h1>
+            </div>
+        </header>
+
+        <div class="page-wrapper">
+            <div class="container-xl py-4">
+
+                <div class="mb-4">
+                    <div class="btn-list">
+                        <a href="/" class="btn btn-primary">Dashboard</a>
+                        <a href="/menu" class="btn btn-outline-primary">Menu Bakso</a>
+                        <a href="/tambah-menu" class="btn btn-outline-primary">Tambah Menu</a>
+                        <a href="/transaksi" class="btn btn-outline-primary">Transaksi</a>
+                        <a href="/laporan" class="btn btn-outline-primary">Laporan</a>
+                        <a href="/profil" class="btn btn-outline-primary">Profil</a>
+                    </div>
+                </div>
+
+                {% block content %}{% endblock %}
+
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/tabler.min.js') }}"></script>
+</body>
+</html>

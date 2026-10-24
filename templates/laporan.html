@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Laporan - Bakso Cak Kholil{% endblock %}
+
+{% block content %}
+
+<div class="page-header mb-4">
+    <div>
+        <h2 class="page-title">Laporan Penjualan</h2>
+        <div class="text-secondary">
+            Ringkasan penjualan Bakso Cak Kholil
+        </div>
+    </div>
+</div>
+
+<div class="row row-deck row-cards mb-4">
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-secondary">Total Transaksi</div>
+                <h2 class="mb-0">12</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-secondary">Total Pendapatan</div>
+                <h2 class="mb-0">Rp420.000</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-secondary">Pesanan Selesai</div>
+                <h2 class="mb-0">10</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Ringkasan Penjualan Menu</h3>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Menu</th>
+                    <th>Terjual</th>
+                    <th>Pendapatan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Bakso Biasa</td>
+                    <td>10</td>
+                    <td>Rp100.000</td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Bakso Kasaran (Urat)</td>
+                    <td>8</td>
+                    <td>Rp96.000</td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Mie Ayam</td>
+                    <td>6</td>
+                    <td>Rp48.000</td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Mie Bakso</td>
+                    <td>5</td>
+                    <td>Rp60.000</td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Minuman</td>
+                    <td>23</td>
+                    <td>Rp116.000</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
