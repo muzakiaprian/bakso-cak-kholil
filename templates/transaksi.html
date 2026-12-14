@@ -48,6 +48,7 @@
         {% if daftar_menu %}
 
         <form method="POST" action="{{ url_for('transaksi') }}" id="formTransaksi">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
             <div id="daftarPesanan">
 

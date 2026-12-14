@@ -1,4 +1,4 @@
-﻿import os
+import os
 import uuid
 from pathlib import Path
 from datetime import datetime
@@ -9,6 +9,7 @@ from flask import (
     url_for, flash, session, jsonify
 )
 from dotenv import load_dotenv
+from flask_wtf.csrf import CSRFProtect, generate_csrf
 
 from models import db
 
@@ -18,10 +19,24 @@ app = Flask(__name__)
 
 Path(app.instance_path).mkdir(parents=True, exist_ok=True)
 
-app.config["SECRET_KEY"] = os.getenv(
-    "SECRET_KEY",
-    "bakso-cak-kholil-development-key"
+secret_key = os.getenv("SECRET_KEY")
+
+if not secret_key:
+    if os.getenv("APP_ENV") == "production":
+        raise RuntimeError("SECRET_KEY wajib diatur pada lingkungan produksi.")
+
+    secret_key = "development-only-change-this-key"
+
+app.config["SECRET_KEY"] = secret_key
+
+# Keamanan session dan cookie
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = (
+    os.getenv("APP_ENV") == "production"
 )
+
+csrf = CSRFProtect(app)
 
 database_url = os.getenv("DATABASE_URL", "").strip()
 
@@ -278,16 +293,22 @@ def hapus_menu(id):
         return redirect(url_for("menu"))
 
     try:
-        db.session.delete(item)
+        if item.detail_transaksi:
+            item.status = "tidak_tersedia"
+            flash(
+                "Menu sudah memiliki riwayat transaksi. Menu dinonaktifkan agar riwayat tetap aman.",
+                "warning"
+            )
+        else:
+            db.session.delete(item)
+            flash("Menu berhasil dihapus!", "success")
+
         db.session.commit()
-        flash("Menu berhasil dihapus!", "success")
 
     except Exception:
         db.session.rollback()
-        flash(
-            "Menu tidak dapat dihapus karena sudah digunakan dalam transaksi.",
-            "danger"
-        )
+        app.logger.exception("Gagal menghapus menu")
+        flash("Terjadi kesalahan saat menghapus menu.", "danger")
 
     return redirect(url_for("menu"))
 
@@ -389,7 +410,7 @@ def transaksi():
                 item.stok -= pesanan_item["jumlah"]
 
                 if item.stok == 0:
-                    item.status = "tidak_tersedia"
+                    item.status = "habis"
 
                 db.session.add(detail)
 
@@ -668,13 +689,23 @@ def api_detail_transaksi(id):
 # REST API TAMBAH TRANSAKSI (POST)
 # =====================================
 
+
+@app.route("/api/csrf-token", methods=["GET"])
+@login_required
+def api_csrf_token():
+    return jsonify({
+        "status": "success",
+        "csrf_token": generate_csrf()
+    })
+
+
 @app.route("/api/transaksi", methods=["POST"])
 @login_required
 def api_tambah_transaksi():
 
     data = request.get_json(silent=True)
 
-    if not data:
+    if not isinstance(data, dict):
         return jsonify({
             "status": "error",
             "pesan": "Data JSON tidak valid"
@@ -695,26 +726,39 @@ def api_tambah_transaksi():
             "pesan": "Metode pembayaran tidak valid"
         }), 400
 
+    pesanan = {}
+
+    for item in daftar_pesanan:
+
+        if not isinstance(item, dict):
+            return jsonify({
+                "status": "error",
+                "pesan": "Format pesanan tidak valid"
+            }), 400
+
+        menu_id = item.get("menu_id")
+        jumlah = item.get("jumlah")
+
+        if (
+            isinstance(menu_id, bool)
+            or not isinstance(menu_id, int)
+            or menu_id <= 0
+            or isinstance(jumlah, bool)
+            or not isinstance(jumlah, int)
+            or jumlah <= 0
+        ):
+            return jsonify({
+                "status": "error",
+                "pesan": "ID menu dan jumlah harus berupa bilangan bulat positif"
+            }), 400
+
+        pesanan[menu_id] = pesanan.get(menu_id, 0) + jumlah
+
     total_harga = 0
     detail_data = []
 
     try:
-        for item in daftar_pesanan:
-
-            menu_id = item.get("menu_id")
-            jumlah = item.get("jumlah")
-
-            if (
-                isinstance(menu_id, bool)
-                or not isinstance(menu_id, int)
-                or isinstance(jumlah, bool)
-                or not isinstance(jumlah, int)
-                or jumlah <= 0
-            ):
-                return jsonify({
-                    "status": "error",
-                    "pesan": "ID menu dan jumlah harus berupa bilangan bulat yang valid"
-                }), 400
+        for menu_id, jumlah in pesanan.items():
 
             menu = db.session.get(Menu, menu_id)
 
@@ -753,9 +797,11 @@ def api_tambah_transaksi():
 
         for item in detail_data:
 
+            menu = item["menu"]
+
             detail_baru = DetailTransaksi(
                 transaksi_id=transaksi_baru.id,
-                menu_id=item["menu"].id,
+                menu_id=menu.id,
                 jumlah=item["jumlah"],
                 harga_satuan=item["harga_satuan"],
                 subtotal=item["subtotal"]
@@ -763,10 +809,10 @@ def api_tambah_transaksi():
 
             db.session.add(detail_baru)
 
-            item["menu"].stok -= item["jumlah"]
+            menu.stok -= item["jumlah"]
 
-            if item["menu"].stok <= 0:
-                item["menu"].status = "habis"
+            if menu.stok == 0:
+                menu.status = "habis"
 
         db.session.commit()
 
@@ -784,7 +830,6 @@ def api_tambah_transaksi():
 
     except Exception:
         db.session.rollback()
-
         app.logger.exception("Gagal membuat transaksi melalui API")
 
         return jsonify({
@@ -794,4 +839,5 @@ def api_tambah_transaksi():
 
 if __name__ == "__main__":
     app.run(debug=True)
+
 

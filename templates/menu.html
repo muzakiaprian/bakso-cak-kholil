@@ -104,6 +104,7 @@
                             <form method="POST"
                                   action="{{ url_for('hapus_menu', id=item.id) }}"
                                   onsubmit="return confirm('Yakin ingin menghapus menu {{ item.nama }}?')">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                                 <button type="submit"
                                         class="btn btn-sm btn-outline-danger">
