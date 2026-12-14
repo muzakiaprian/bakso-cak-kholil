@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Bakso Cak Kholil</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tabler.min.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f4f1;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 410px;
+            background: white;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.07);
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #c65d35;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 13px;
+            margin-bottom: 24px;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 25px;
+            color: #242424;
+        }
+
+        .description {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #c65d35;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #c65d35;
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a94725;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 25px;
+        }
+
+        .alert {
+            padding: 11px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            background: #fff0eb;
+            color: #a94725;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="brand-icon">BK</div>
+
+        <h2>Selamat Datang</h2>
+
+        <p class="description">
+            Silakan login untuk mengakses Sistem Informasi Penjualan
+            Bakso Cak Kholil.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Masukkan username"
+                required
+                autofocus
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <div class="footer">
+            © 2026 Bakso Cak Kholil
+        </div>
+
+    </div>
+
+</body>
+</html>

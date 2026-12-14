@@ -3,41 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}Bakso Cak Kholil{% endblock %}</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tabler.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bakso.css') }}">
 </head>
-
 <body>
-    <div class="page">
-        <header class="navbar navbar-expand-md d-print-none">
-            <div class="container-xl">
-                <h1 class="navbar-brand">
-                    Bakso Cak Kholil
-                </h1>
-            </div>
-        </header>
 
-        <div class="page-wrapper">
-            <div class="container-xl py-4">
+<div class="app-layout">
 
-                <div class="mb-4">
-                    <div class="btn-list">
-                        <a href="/" class="btn btn-primary">Dashboard</a>
-                        <a href="/menu" class="btn btn-outline-primary">Menu Bakso</a>
-                        <a href="/tambah-menu" class="btn btn-outline-primary">Tambah Menu</a>
-                        <a href="/transaksi" class="btn btn-outline-primary">Transaksi</a>
-                        <a href="/laporan" class="btn btn-outline-primary">Laporan</a>
-                        <a href="/profil" class="btn btn-outline-primary">Profil</a>
-                    </div>
-                </div>
+    <aside class="sidebar">
 
-                {% block content %}{% endblock %}
-
+        <div class="sidebar-brand">
+            <div class="brand-icon">BK</div>
+            <div>
+                <h3>Bakso Cak Kholil</h3>
+                <small>Management System</small>
             </div>
         </div>
-    </div>
 
-    <script src="{{ url_for('static', filename='js/tabler.min.js') }}"></script>
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/" class="sidebar-link {% if request.path == '/' %}active{% endif %}">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            {% if current_role == 'admin' %}
+
+            <a href="/menu" class="sidebar-link {% if request.path == '/menu' %}active{% endif %}">
+                <span class="nav-icon">☷</span>
+                <span>Menu Bakso</span>
+            </a>
+
+            <a href="/tambah-menu" class="sidebar-link {% if request.path == '/tambah-menu' %}active{% endif %}">
+                <span class="nav-icon">＋</span>
+                <span>Tambah Menu</span>
+            </a>
+
+            {% endif %}
+
+            <a href="/transaksi" class="sidebar-link {% if request.path == '/transaksi' %}active{% endif %}">
+                <span class="nav-icon">▤</span>
+                <span>Transaksi</span>
+            </a>
+
+            {% if current_role == 'admin' %}
+
+            <a href="/laporan" class="sidebar-link {% if request.path == '/laporan' %}active{% endif %}">
+                <span class="nav-icon">▥</span>
+                <span>Laporan</span>
+            </a>
+
+            {% endif %}
+
+        </nav>
+
+        {% if current_role == 'admin' %}
+        <div class="sidebar-label">LAINNYA</div>
+
+        <nav class="sidebar-nav">
+            <a href="/profil" class="sidebar-link {% if request.path == '/profil' %}active{% endif %}">
+                <span class="nav-icon">◉</span>
+                <span>Profil Usaha</span>
+            </a>
+        </nav>
+        {% endif %}
+
+        <div class="sidebar-footer">
+            <div class="footer-indicator"></div>
+            <div>
+                <strong>Sistem Aktif</strong>
+                <small>Bakso Cak Kholil</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <div class="topbar-title">Sistem Informasi Penjualan</div>
+                <div class="topbar-subtitle">Bakso Cak Kholil</div>
+            </div>
+
+            <div class="topbar-profile">
+                <div class="profile-avatar">BK</div>
+
+                <div>
+                    <strong>{{ current_user }}</strong>
+                    <small>{{ current_role|capitalize }}</small>
+                </div>
+
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                        Logout
+                    </button>
+                </form>
+            </div>
+
+        </header>
+
+        <section class="content-area">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="main-footer">
+            <span>© 2026 Bakso Cak Kholil</span>
+            <span>Sistem Informasi Penjualan</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/tabler.min.js') }}"></script>
+{% block scripts %}{% endblock %}
+
 </body>
 </html>

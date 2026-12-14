@@ -4,24 +4,59 @@
 
 {% block content %}
 
-<div class="page-header mb-4">
+<div class="page-heading d-flex justify-content-between align-items-center flex-wrap gap-3">
     <div>
-        <h2 class="page-title">Menu Bakso</h2>
-        <div class="text-secondary">
-            Daftar menu makanan dan minuman Bakso Cak Kholil
+        <h1>Menu Bakso</h1>
+        <p>Kelola daftar makanan dan minuman Bakso Cak Kholil.</p>
+    </div>
+
+    <a href="{{ url_for('tambah_menu') }}" class="btn btn-primary">
+        + Tambah Menu
+    </a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{ category }} mb-3">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+
+<div class="row row-cards mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Total Menu</div>
+            <div class="stat-value">{{ total_menu }}</div>
+            <div class="stat-note">Produk dalam database</div>
         </div>
     </div>
 
-    <div class="page-header-actions">
-        <a href="/tambah-menu" class="btn btn-primary">
-            + Tambah Menu
-        </a>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Kategori</div>
+            <div class="stat-value">{{ total_kategori }}</div>
+            <div class="stat-note">Makanan dan minuman</div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Status</div>
+            <div class="stat-value">Aktif</div>
+            <div class="stat-note">Manajemen menu berjalan</div>
+        </div>
     </div>
 </div>
+
+{% for judul, daftar in [
+    ("Menu Makanan", makanan),
+    ("Menu Minuman", minuman)
+] %}
 
 <div class="card mb-4">
     <div class="card-header">
-        <h3 class="card-title">Makanan</h3>
+        <h3 class="card-title">{{ judul }}</h3>
     </div>
 
     <div class="table-responsive">
@@ -31,125 +66,68 @@
                     <th>No</th>
                     <th>Nama Menu</th>
                     <th>Harga</th>
+                    <th>Stok</th>
                     <th>Status</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
 
             <tbody>
+                {% for item in daftar %}
                 <tr>
-                    <td>1</td>
-                    <td>Bakso Biasa</td>
-                    <td>Rp10.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
+                    <td>{{ loop.index }}</td>
+
+                    <td class="fw-bold">{{ item.nama }}</td>
+
+                    <td>
+                        Rp{{ "{:,.0f}".format(item.harga).replace(",", ".") }}
+                    </td>
+
+                    <td>{{ item.stok }}</td>
+
+                    <td>
+                        {% if item.status == "tersedia" %}
+                            <span class="badge bg-green-lt">Tersedia</span>
+                        {% else %}
+                            <span class="badge bg-red-lt">Tidak Tersedia</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <div class="d-flex gap-2">
+
+                            <a href="{{ url_for('edit_menu', id=item.id) }}"
+                               class="btn btn-sm btn-outline-primary">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('hapus_menu', id=item.id) }}"
+                                  onsubmit="return confirm('Yakin ingin menghapus menu {{ item.nama }}?')">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger">
+                                    Hapus
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </td>
                 </tr>
 
+                {% else %}
                 <tr>
-                    <td>2</td>
-                    <td>Bakso Kasaran (Urat)</td>
-                    <td>Rp12.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
+                    <td colspan="6" class="text-center text-secondary">
+                        Belum ada menu.
+                    </td>
                 </tr>
-
-                <tr>
-                    <td>3</td>
-                    <td>Mie Ayam</td>
-                    <td>Rp8.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-
-                <tr>
-                    <td>4</td>
-                    <td>Mie Yamin Kering</td>
-                    <td>Rp8.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-
-                <tr>
-                    <td>5</td>
-                    <td>Mie Yamin Kuah</td>
-                    <td>Rp15.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-
-                <tr>
-                    <td>6</td>
-                    <td>Mie Bakso</td>
-                    <td>Rp12.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
+                {% endfor %}
             </tbody>
         </table>
     </div>
 </div>
 
-<div class="card">
-    <div class="card-header">
-        <h3 class="card-title">Minuman</h3>
-    </div>
-
-    <div class="table-responsive">
-        <table class="table table-vcenter card-table">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Nama Menu</th>
-                    <th>Harga</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <td>7</td>
-                    <td>Es Campur</td>
-                    <td>Rp6.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-
-                <tr>
-                    <td>8</td>
-                    <td>Es Degan</td>
-                    <td>Rp5.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-
-                <tr>
-                    <td>9</td>
-                    <td>Es Teh / Teh Hangat</td>
-                    <td>Rp3.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-
-                <tr>
-                    <td>10</td>
-                    <td>Es Jeruk / Jeruk Hangat</td>
-                    <td>Rp4.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-
-                <tr>
-                    <td>11</td>
-                    <td>Joshua (Extra Joss + Susu)</td>
-                    <td>Rp5.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-
-                <tr>
-                    <td>12</td>
-                    <td>Sogem (Soda Gembira)</td>
-                    <td>Rp10.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-
-                <tr>
-                    <td>13</td>
-                    <td>Air Mineral Botol (600 ml)</td>
-                    <td>Rp3.000</td>
-                    <td><span class="badge bg-green-lt">Tersedia</span></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
+{% endfor %}
 
 {% endblock %}

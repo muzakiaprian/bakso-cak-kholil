@@ -4,100 +4,82 @@
 
 {% block content %}
 
-<div class="page-header mb-4">
-    <div>
-        <h2 class="page-title">Laporan Penjualan</h2>
-        <div class="text-secondary">
-            Ringkasan penjualan Bakso Cak Kholil
-        </div>
-    </div>
+<div class="page-heading">
+    <h1>Laporan Penjualan</h1>
+    <p>Ringkasan aktivitas penjualan Bakso Cak Kholil.</p>
 </div>
 
-<div class="row row-deck row-cards mb-4">
+<div class="row row-cards mb-4">
 
     <div class="col-md-4">
-        <div class="card">
-            <div class="card-body">
-                <div class="text-secondary">Total Transaksi</div>
-                <h2 class="mb-0">12</h2>
-            </div>
+        <div class="stat-card">
+            <div class="stat-label">Total Transaksi</div>
+            <div class="stat-value">{{ total_transaksi }}</div>
+            <div class="stat-note">Transaksi berhasil</div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card">
-            <div class="card-body">
-                <div class="text-secondary">Total Pendapatan</div>
-                <h2 class="mb-0">Rp420.000</h2>
+        <div class="stat-card">
+            <div class="stat-label">Total Pendapatan</div>
+            <div class="stat-value">
+                Rp{{ "{:,.0f}".format(total_pendapatan).replace(",", ".") }}
             </div>
+            <div class="stat-note">Akumulasi penjualan</div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card">
-            <div class="card-body">
-                <div class="text-secondary">Pesanan Selesai</div>
-                <h2 class="mb-0">10</h2>
-            </div>
+        <div class="stat-card">
+            <div class="stat-label">Menu Terjual</div>
+            <div class="stat-value">{{ total_menu_terjual }}</div>
+            <div class="stat-note">Total seluruh item terjual</div>
         </div>
     </div>
 
 </div>
 
 <div class="card">
-    <div class="card-header">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
         <h3 class="card-title">Ringkasan Penjualan Menu</h3>
+        <span class="badge bg-orange-lt">Data Database</span>
     </div>
 
     <div class="table-responsive">
         <table class="table table-vcenter card-table">
+
             <thead>
                 <tr>
                     <th>No</th>
-                    <th>Menu</th>
+                    <th>Nama Menu</th>
                     <th>Terjual</th>
                     <th>Pendapatan</th>
                 </tr>
             </thead>
 
             <tbody>
+                {% for item in ringkasan_menu %}
                 <tr>
-                    <td>1</td>
-                    <td>Bakso Biasa</td>
-                    <td>10</td>
-                    <td>Rp100.000</td>
+                    <td>{{ loop.index }}</td>
+                    <td class="fw-bold">{{ item.nama }}</td>
+                    <td>{{ item.terjual }}</td>
+                    <td>
+                        Rp{{ "{:,.0f}".format(item.pendapatan).replace(",", ".") }}
+                    </td>
                 </tr>
-
+                {% else %}
                 <tr>
-                    <td>2</td>
-                    <td>Bakso Kasaran (Urat)</td>
-                    <td>8</td>
-                    <td>Rp96.000</td>
+                    <td colspan="4" class="text-center text-muted py-4">
+                        Belum ada data menu.
+                    </td>
                 </tr>
-
-                <tr>
-                    <td>3</td>
-                    <td>Mie Ayam</td>
-                    <td>6</td>
-                    <td>Rp48.000</td>
-                </tr>
-
-                <tr>
-                    <td>4</td>
-                    <td>Mie Bakso</td>
-                    <td>5</td>
-                    <td>Rp60.000</td>
-                </tr>
-
-                <tr>
-                    <td>5</td>
-                    <td>Minuman</td>
-                    <td>23</td>
-                    <td>Rp116.000</td>
-                </tr>
+                {% endfor %}
             </tbody>
+
         </table>
     </div>
+
 </div>
 
 {% endblock %}

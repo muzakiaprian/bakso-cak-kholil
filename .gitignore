@@ -1,6 +1,16 @@
-@"
 venv/
 __pycache__/
 *.pyc
+.env
+.env.*
+!.env.example
 tabler--tabler-core-1.7.1/
-"@ | Set-Content .gitignore
+# Database dan data lokal
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup dan file sementara
+backup-sebelum-redesign-*/
+hasil_cek.txt

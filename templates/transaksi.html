@@ -4,80 +4,248 @@
 
 {% block content %}
 
-<div class="page-header mb-4">
-    <div>
-        <h2 class="page-title">Transaksi</h2>
-        <div class="text-secondary">
-            Data transaksi penjualan Bakso Cak Kholil
-        </div>
-    </div>
+<div class="page-heading">
+    <h1>Transaksi Penjualan</h1>
+    <p>Kelola pesanan dan pembayaran pelanggan.</p>
 </div>
 
-<div class="card">
+<div class="row row-cards mb-4">
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Total Transaksi</div>
+            <div class="stat-value">{{ total_transaksi }}</div>
+            <div class="stat-note">Seluruh transaksi tercatat</div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Transaksi Selesai</div>
+            <div class="stat-value">{{ transaksi_selesai }}</div>
+            <div class="stat-note">Pembayaran berhasil</div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="stat-label">Dalam Proses</div>
+            <div class="stat-value">{{ transaksi_proses }}</div>
+            <div class="stat-note">Transaksi pending</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mb-4">
+
     <div class="card-header">
-        <h3 class="card-title">Daftar Transaksi</h3>
+        <h3 class="card-title">Buat Transaksi Baru</h3>
+    </div>
+
+    <div class="card-body">
+
+        {% if daftar_menu %}
+
+        <form method="POST" action="{{ url_for('transaksi') }}" id="formTransaksi">
+
+            <div id="daftarPesanan">
+
+                <div class="row g-3 pesanan-item mb-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Pilih Menu</label>
+
+                        <select name="menu_id" class="form-select pilihan-menu" required>
+                            <option value="">-- Pilih Menu --</option>
+
+                            {% for menu in daftar_menu %}
+                            <option value="{{ menu.id }}" data-harga="{{ menu.harga }}">
+                                {{ menu.nama }} - Rp {{ "{:,.0f}".format(menu.harga).replace(",", ".") }} (Stok: {{ menu.stok }})
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Jumlah</label>
+                        <input type="number" name="jumlah" class="form-control jumlah-menu" min="1" value="1" required>
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="button" class="btn btn-outline-danger hapus-pesanan w-100">
+                            Hapus
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="button" class="btn btn-outline-primary mb-4" id="tambahPesanan">
+                + Tambah Menu
+            </button>
+
+            <hr>
+
+            <div class="mb-3">
+                <label class="form-label">Metode Pembayaran</label>
+
+                <select name="metode_pembayaran" class="form-select" required>
+                    <option value="">-- Pilih Pembayaran --</option>
+                    <option value="Tunai">Tunai</option>
+                    <option value="QRIS">QRIS</option>
+                    <option value="Transfer">Transfer</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Simpan Transaksi
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="alert alert-warning">
+            Belum ada menu yang tersedia atau stok menu habis.
+            Silakan periksa data menu terlebih dahulu.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-header">
+        <h3 class="card-title">Riwayat Transaksi</h3>
     </div>
 
     <div class="table-responsive">
+
         <table class="table table-vcenter card-table">
+
             <thead>
                 <tr>
                     <th>No</th>
+                    <th>Kode Transaksi</th>
                     <th>Tanggal</th>
-                    <th>Menu</th>
-                    <th>Jumlah</th>
+                    <th>Kasir</th>
+                    <th>Detail Pesanan</th>
                     <th>Total</th>
+                    <th>Pembayaran</th>
                     <th>Status</th>
                 </tr>
             </thead>
 
             <tbody>
+
+                {% for trx in daftar_transaksi %}
+
                 <tr>
-                    <td>1</td>
-                    <td>24-10-2026</td>
-                    <td>Bakso Biasa</td>
-                    <td>2</td>
-                    <td>Rp20.000</td>
+                    <td>{{ loop.index }}</td>
+
+                    <td class="fw-bold">
+                        {{ trx.kode_transaksi }}
+                    </td>
+
                     <td>
-                        <span class="badge bg-green-lt">Selesai</span>
+                        {{ trx.tanggal_transaksi.strftime("%d-%m-%Y %H:%M") }}
+                    </td>
+
+                    <td>
+                        {{ trx.user.nama }}
+                    </td>
+
+                    <td>
+                        {% for detail in trx.detail %}
+                            {{ detail.menu.nama }} ({{ detail.jumlah }})<br>
+                        {% endfor %}
+                    </td>
+
+                    <td class="fw-bold">
+                        Rp {{ "{:,.0f}".format(trx.total_harga).replace(",", ".") }}
+                    </td>
+
+                    <td>
+                        {{ trx.metode_pembayaran }}
+                    </td>
+
+                    <td>
+                        <span class="badge bg-green-lt">
+                            {{ trx.status|capitalize }}
+                        </span>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">
+                        Belum ada transaksi.
                     </td>
                 </tr>
 
-                <tr>
-                    <td>2</td>
-                    <td>24-10-2026</td>
-                    <td>Bakso Kasaran (Urat)</td>
-                    <td>1</td>
-                    <td>Rp12.000</td>
-                    <td>
-                        <span class="badge bg-green-lt">Selesai</span>
-                    </td>
-                </tr>
+                {% endfor %}
 
-                <tr>
-                    <td>3</td>
-                    <td>24-10-2026</td>
-                    <td>Mie Ayam</td>
-                    <td>2</td>
-                    <td>Rp16.000</td>
-                    <td>
-                        <span class="badge bg-green-lt">Selesai</span>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>4</td>
-                    <td>24-10-2026</td>
-                    <td>Mie Bakso</td>
-                    <td>1</td>
-                    <td>Rp12.000</td>
-                    <td>
-                        <span class="badge bg-yellow-lt">Diproses</span>
-                    </td>
-                </tr>
             </tbody>
+
         </table>
+
     </div>
+
 </div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const daftarPesanan = document.getElementById("daftarPesanan");
+    const tombolTambah = document.getElementById("tambahPesanan");
+
+    if (!daftarPesanan || !tombolTambah) return;
+
+    tombolTambah.addEventListener("click", function () {
+
+        const barisPertama = daftarPesanan.querySelector(".pesanan-item");
+        const barisBaru = barisPertama.cloneNode(true);
+
+        barisBaru.querySelector("select").value = "";
+        barisBaru.querySelector("input").value = 1;
+
+        daftarPesanan.appendChild(barisBaru);
+
+    });
+
+    daftarPesanan.addEventListener("click", function (event) {
+
+        if (event.target.classList.contains("hapus-pesanan")) {
+
+            const semuaBaris = daftarPesanan.querySelectorAll(".pesanan-item");
+
+            if (semuaBaris.length > 1) {
+                event.target.closest(".pesanan-item").remove();
+            } else {
+                alert("Minimal harus ada satu baris pesanan.");
+            }
+
+        }
+
+    });
+
+});
+
+</script>
 
 {% endblock %}

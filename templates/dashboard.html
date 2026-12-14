@@ -4,123 +4,166 @@
 
 {% block content %}
 
-<div class="page-header mb-4">
-    <div>
-        <h2 class="page-title">Dashboard</h2>
-        <div class="text-secondary">
-            Sistem Informasi Penjualan Bakso Cak Kholil
+<div class="page-heading">
+    <h1>Dashboard</h1>
+    <p>Selamat datang di Sistem Informasi Penjualan Bakso Cak Kholil.</p>
+</div>
+
+<!-- STATISTIK -->
+<div class="row row-cards mb-4">
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="stat-label">Total Menu</div>
+                <div class="stat-icon">☷</div>
+            </div>
+            <div class="stat-value">—</div>
+            <div class="stat-note">Menunggu integrasi database</div>
         </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="stat-label">Transaksi Hari Ini</div>
+                <div class="stat-icon">▤</div>
+            </div>
+            <div class="stat-value">—</div>
+            <div class="stat-note">Menunggu integrasi database</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="stat-label">Pendapatan Hari Ini</div>
+                <div class="stat-icon">Rp</div>
+            </div>
+            <div class="stat-value">—</div>
+            <div class="stat-note">Menunggu integrasi database</div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="stat-label">Pesanan Selesai</div>
+                <div class="stat-icon">✓</div>
+            </div>
+            <div class="stat-value">—</div>
+            <div class="stat-note">Menunggu integrasi database</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- WELCOME -->
+<div class="card mb-4">
+    <div class="card-body p-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+                <span class="badge"
+                      style="background:#f8e9e2;color:#c65d35;">
+                    SISTEM INFORMASI PENJUALAN
+                </span>
+
+                <h2 class="mt-3 mb-2 fw-bold">
+                    Selamat Datang di Bakso Cak Kholil!
+                </h2>
+
+                <p class="text-secondary mb-3">
+                    Kelola menu, proses transaksi, pantau stok,
+                    dan lihat laporan penjualan dalam satu sistem.
+                </p>
+
+                <a href="/transaksi" class="btn btn-primary">
+                    Kelola Transaksi →
+                </a>
+            </div>
+
+            <div class="col-lg-4 text-center d-none d-lg-block">
+                <div style="
+                    font-size:85px;
+                    color:#c65d35;
+                    background:#f8f5f0;
+                    border-radius:20px;
+                    padding:15px;
+                    display:inline-block;">
+                    🍜
+                </div>
+            </div>
+
+        </div>
+
     </div>
 </div>
 
-<div class="row row-deck row-cards">
+<!-- QUICK ACCESS -->
+<div class="mb-3">
+    <h3 class="fw-bold" style="font-size:16px;">
+        Akses Cepat
+    </h3>
+    <p class="text-secondary" style="font-size:12px;">
+        Pilih fitur yang ingin digunakan.
+    </p>
+</div>
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card">
+<div class="row row-cards">
+
+    <div class="col-md-4">
+        <div class="card h-100">
             <div class="card-body">
-                <div class="text-secondary">Total Menu</div>
-                <h2 class="mb-0">13</h2>
+                <div class="stat-icon mb-3">☷</div>
+                <h3 class="fw-bold" style="font-size:14px;">
+                    Manajemen Menu
+                </h3>
+                <p class="text-secondary" style="font-size:12px;">
+                    Lihat dan kelola daftar produk bakso.
+                </p>
+                <a href="/menu" class="btn btn-outline-primary">
+                    Lihat Menu
+                </a>
             </div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card">
+    <div class="col-md-4">
+        <div class="card h-100">
             <div class="card-body">
-                <div class="text-secondary">Transaksi Hari Ini</div>
-                <h2 class="mb-0">12</h2>
+                <div class="stat-icon mb-3">＋</div>
+                <h3 class="fw-bold" style="font-size:14px;">
+                    Tambah Menu
+                </h3>
+                <p class="text-secondary" style="font-size:12px;">
+                    Tambahkan produk baru ke daftar menu.
+                </p>
+                <a href="/tambah-menu" class="btn btn-outline-primary">
+                    Tambah Produk
+                </a>
             </div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card">
+    <div class="col-md-4">
+        <div class="card h-100">
             <div class="card-body">
-                <div class="text-secondary">Pendapatan Hari Ini</div>
-                <h2 class="mb-0">Rp420.000</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-sm-6 col-lg-3">
-        <div class="card">
-            <div class="card-body">
-                <div class="text-secondary">Pesanan Selesai</div>
-                <h2 class="mb-0">10</h2>
+                <div class="stat-icon mb-3">▥</div>
+                <h3 class="fw-bold" style="font-size:14px;">
+                    Laporan Penjualan
+                </h3>
+                <p class="text-secondary" style="font-size:12px;">
+                    Pantau dan evaluasi hasil penjualan.
+                </p>
+                <a href="/laporan" class="btn btn-outline-primary">
+                    Lihat Laporan
+                </a>
             </div>
         </div>
     </div>
 
 </div>
 
-<div class="card mt-4">
-    <div class="card-header">
-        <h3 class="card-title">Selamat Datang</h3>
-    </div>
-
-    <div class="card-body">
-        <p>
-            Selamat datang di Sistem Informasi Penjualan Bakso Cak Kholil.
-            Gunakan menu di atas untuk mengelola data menu, transaksi,
-            laporan, dan informasi profil.
-        </p>
-    </div>
-</div>
-<div class="card mt-4">
-    <div class="card-header">
-        <h3 class="card-title">Komponen Interaktif</h3>
-    </div>
-
-    <div class="card-body">
-        <div class="dropdown">
-            <button class="btn btn-primary dropdown-toggle"
-                    data-bs-toggle="dropdown">
-                Pilih Menu
-            </button>
-
-            <div class="dropdown-menu">
-                <a class="dropdown-item" href="/menu">Lihat Menu Bakso</a>
-                <a class="dropdown-item" href="/transaksi">Lihat Transaksi</a>
-                <a class="dropdown-item" href="/laporan">Lihat Laporan</a>
-            </div>
-        </div>
-
-        <button class="btn btn-outline-primary mt-3"
-                data-bs-toggle="modal"
-                data-bs-target="#modalInformasi">
-            Buka Informasi
-        </button>
-    </div>
-</div>
-
-<div class="modal modal-blur fade" id="modalInformasi" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-
-            <div class="modal-header">
-                <h5 class="modal-title">Informasi Sistem</h5>
-
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal">
-                </button>
-            </div>
-
-            <div class="modal-body">
-                Sistem Informasi Penjualan Bakso Cak Kholil
-                digunakan untuk mengelola menu, transaksi,
-                dan laporan penjualan.
-            </div>
-
-            <div class="modal-footer">
-                <button type="button"
-                        class="btn btn-primary"
-                        data-bs-dismiss="modal">
-                    Tutup
-                </button>
-            </div>
-
-        </div>
-    </div>
-</div>
 {% endblock %}

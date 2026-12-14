@@ -1,64 +1,122 @@
 {% extends "base.html" %}
 
-{% block title %}Profil - Bakso Cak Kholil{% endblock %}
+{% block title %}Profil Usaha - Bakso Cak Kholil{% endblock %}
 
 {% block content %}
 
-<div class="page-header mb-4">
-    <div>
-        <h2 class="page-title">Profil</h2>
-        <div class="text-secondary">
-            Informasi Bakso Cak Kholil
+<div class="page-heading">
+    <h1>Profil Usaha</h1>
+    <p>Informasi mengenai Bakso Cak Kholil.</p>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body p-4">
+
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="brand-icon" style="width:65px;height:65px;font-size:21px;">
+                BK
+            </div>
+
+            <div>
+                <h2 class="fw-bold mb-1">Bakso Cak Kholil</h2>
+                <span class="badge bg-green-lt">Usaha Kuliner</span>
+            </div>
         </div>
+
+        <p class="text-secondary mb-0" style="font-size:13px;line-height:1.8;">
+            Bakso Cak Kholil merupakan usaha kuliner yang menyediakan
+            berbagai pilihan makanan dan minuman. Sistem informasi
+            penjualan berbasis web ini dikembangkan untuk membantu
+            pengelolaan menu, transaksi, dan laporan penjualan.
+        </p>
+
     </div>
 </div>
 
-<div class="card">
-    <div class="card-body">
+<div class="row row-cards">
 
-        <div class="mb-4">
-            <h3>Bakso Cak Kholil</h3>
-            <p class="text-secondary">
-                Sistem Informasi Penjualan Bakso Cak Kholil berbasis web
-                digunakan untuk membantu pengelolaan menu, transaksi,
-                dan laporan penjualan.
-            </p>
-        </div>
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h3 class="card-title">Informasi Usaha</h3>
+            </div>
 
-        <div class="row">
-            <div class="col-md-6">
-                <h4>Informasi Usaha</h4>
+            <div class="card-body">
 
-                <div class="mb-3">
-                    <strong>Nama Usaha</strong>
-                    <div class="text-secondary">Bakso Cak Kholil</div>
-                </div>
-
-                <div class="mb-3">
-                    <strong>Jenis Usaha</strong>
-                    <div class="text-secondary">Kuliner</div>
-                </div>
-
-                <div class="mb-3">
-                    <strong>Produk</strong>
-                    <div class="text-secondary">
-                        Bakso, mie, dan minuman
+                <div class="mb-4">
+                    <div class="text-secondary mb-1" style="font-size:11px;">
+                        Nama Usaha
                     </div>
+                    <strong>Bakso Cak Kholil</strong>
                 </div>
-            </div>
 
-            <div class="col-md-6">
-                <h4>Tentang Sistem</h4>
+                <div class="mb-4">
+                    <div class="text-secondary mb-1" style="font-size:11px;">
+                        Jenis Usaha
+                    </div>
+                    <strong>Kuliner</strong>
+                </div>
 
-                <p class="text-secondary">
-                    Sistem ini merupakan prototype antarmuka yang
-                    dikembangkan menggunakan Python Flask dan template
-                    Tabler untuk mendukung pengelolaan informasi penjualan.
-                </p>
+                <div class="mb-4">
+                    <div class="text-secondary mb-1" style="font-size:11px;">
+                        Kategori Produk
+                    </div>
+                    <strong>Makanan dan Minuman</strong>
+                </div>
+
+                <div>
+                    <div class="text-secondary mb-1" style="font-size:11px;">
+                        Jumlah Menu Awal
+                    </div>
+                    <strong>13 Produk</strong>
+                </div>
+
             </div>
         </div>
-
     </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header">
+                <h3 class="card-title">Tentang Sistem</h3>
+            </div>
+
+            <div class="card-body">
+
+                <div class="stat-icon mb-3">▦</div>
+
+                <h3 class="fw-bold" style="font-size:16px;">
+                    Sistem Informasi Penjualan
+                </h3>
+
+                <p class="text-secondary" style="font-size:12px;line-height:1.8;">
+                    Aplikasi ini dikembangkan menggunakan Python Flask
+                    dan template Tabler. Sistem dirancang untuk mendukung
+                    proses pengelolaan data produk, transaksi penjualan,
+                    serta penyusunan laporan.
+                </p>
+
+                <hr>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-secondary">Framework</span>
+                    <strong>Flask</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-secondary">UI Framework</span>
+                    <strong>Tabler</strong>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <span class="text-secondary">Platform</span>
+                    <strong>Web Application</strong>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
 </div>
 
 {% endblock %}
