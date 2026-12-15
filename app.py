@@ -17,6 +17,9 @@ load_dotenv()
 
 app = Flask(__name__)
 
+if os.getenv("VERCEL"):
+    app.instance_path = "/tmp/instance"
+
 Path(app.instance_path).mkdir(parents=True, exist_ok=True)
 
 secret_key = os.getenv("SECRET_KEY")
@@ -44,6 +47,14 @@ if not database_url:
     database_url = "sqlite:///" + str(
         Path(app.instance_path) / "bakso.db"
     ).replace("\\", "/")
+elif database_url.startswith("postgres://"):
+    database_url = database_url.replace(
+        "postgres://", "postgresql+psycopg://", 1
+    )
+elif database_url.startswith("postgresql://"):
+    database_url = database_url.replace(
+        "postgresql://", "postgresql+psycopg://", 1
+    )
 
 app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
